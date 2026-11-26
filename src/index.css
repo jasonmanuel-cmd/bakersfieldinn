@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-sand-50: #FBF9F5;
+  --color-sand-100: #F7F3EC;
+  --color-sand-200: #EBE3D5;
+  --color-sand-300: #DDD1BE;
+  --color-espresso-900: #181512;
+  --color-espresso-800: #26211C;
+  --color-espresso-700: #3D352E;
+  --color-terracotta-500: #C85A32;
+  --color-terracotta-600: #AD4924;
+  --color-olive-600: #4A5D4E;
+  --color-olive-100: #E9EFEA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #F7F3EC;
+    color: #181512;
+    overflow-x: hidden;
+  }
+}
+
+/* Native Accessibility Modes */
+html.a11y-large-text {
+  font-size: 118%;
+}
+
+html.a11y-high-contrast body {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html.a11y-high-contrast .contrast-card {
+  border-color: #000000 !important;
+  background-color: #FFFFFF !important;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Focus ring polish */
+:focus-visible {
+  outline: 2px solid #C85A32;
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F3EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CFC3B0;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A89A84;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.15);
+  }
+}
+
+.animate-live-dot {
+  animation: subtlePulse 2.4s ease-in-out infinite;
+}
