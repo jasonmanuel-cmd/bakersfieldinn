@@ -1,24 +1,28 @@
-# Bakersfield Inn — 2027 Website Redesign
+# Bakersfield Inn website concept
 
-Modernized 2027 hospitality website for **Bakersfield Inn** (`5241 Olive Tree Ct, Bakersfield, CA 93308`).
+Front-end design proposal for Bakersfield Inn at 5241 Olive Tree Ct, Bakersfield, CA 93308.
 
-## Features
-- Editorial golden-hour hero with interactive two-month date range picker, guest/kids/pets counter, and ADA filter
-- Direct-Booking Advantage savings calculator vs. OTAs & promo code support (`DIRECT10`, `AIRPORT`, `SR99`)
-- Filterable room showcase (Standard Queen Non-Smoking/Smoking, Standard Two Full Non-Smoking/Smoking, ADA Accessible Queen & Two Full) with detail modal
-- Full 3-step Direct Reservation checkout flow generating an Express Check-In QR Digital Pass
-- Amenities Bento Grid & interactive Bakersfield / SR-99 / Meadows Field Airport (BFL) vector map
-- Built-in Accessibility Controls (Larger Text, High Contrast, Reduce Motion) & "Ask Olive" 24/7 Concierge widget
+## What works now
 
-## Local Development
+- Responsive editorial home page with room, amenities, area guide, and FAQ sections.
+- Date and guest selector opens the hotel's existing HotelKey booking service in a new tab. The site itself never confirms a reservation.
+- Illustrated area guide with links to live maps and directions.
+- Email signup design preview. The form stores and sends no data.
+
+## Before hotel launch
+
+- Obtain permission to use the property name, approve all copy, and replace illustrative images with approved real photos.
+- Confirm room inventory, amenities, policies, accessibility features, rates, and contact information with hotel management.
+- Test the HotelKey booking handoff with the hotel and confirm who owns the integration.
+- Connect the signup UI to an approved CRM and publish the hotel's privacy notice before collecting information.
+
+## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Production Build
+Build with `npm run build`.
 
-```bash
-npm run build
-```
+The active page is `src/AppNext.jsx` and its styles are in `src/next.css`. The earlier prototype remains in `src/App.jsx` and `src/components/` for reference but is not imported by the active page.
