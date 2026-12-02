@@ -1,24 +1,16 @@
-# Bakersfield Inn — 2027 Website Redesign
+# Bakersfield Inn design preview
 
-Modernized 2027 hospitality website for **Bakersfield Inn** (`5241 Olive Tree Ct, Bakersfield, CA 93308`).
+This is a local concept, not a functioning hotel reservation site. It collects no guest details and does not create bookings. Property name, imagery, room facts, and the booking destination require property approval.
 
-## Features
-- Editorial golden-hour hero with interactive two-month date range picker, guest/kids/pets counter, and ADA filter
-- Direct-Booking Advantage savings calculator vs. OTAs & promo code support (`DIRECT10`, `AIRPORT`, `SR99`)
-- Filterable room showcase (Standard Queen Non-Smoking/Smoking, Standard Two Full Non-Smoking/Smoking, ADA Accessible Queen & Two Full) with detail modal
-- Full 3-step Direct Reservation checkout flow generating an Express Check-In QR Digital Pass
-- Amenities Bento Grid & interactive Bakersfield / SR-99 / Meadows Field Airport (BFL) vector map
-- Built-in Accessibility Controls (Larger Text, High Contrast, Reduce Motion) & "Ask Olive" 24/7 Concierge widget
-
-## Local Development
+## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Production Build
+Open the localhost URL printed by Vite. Build with `npm run build`.
 
-```bash
-npm run build
-```
+The system map, evidence ledger, research notes, and launch requirements are in [docs/CHRONOS-AUDIT.md](docs/CHRONOS-AUDIT.md). A pre-edit rollback archive is retained locally outside this repository.
+
+The neighborhood map loads OpenStreetMap tiles when scrolled into view. Business photography and logos are present for local review; they require rights review before publishing. The build prerenders page text for readers and crawlers, while this preview remains `noindex,nofollow` until the property approves a production launch.
