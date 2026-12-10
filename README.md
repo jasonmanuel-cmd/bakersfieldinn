@@ -6,12 +6,14 @@ Front-end design proposal for Bakersfield Inn at 5241 Olive Tree Ct, Bakersfield
 
 - Responsive editorial home page with room, amenities, area guide, and FAQ sections.
 - Date and guest selector opens the hotel's existing HotelKey booking service in a new tab. The site itself never confirms a reservation.
+- The availability and room links use the same HotelKey booking route and property ID as the current hotel site. Each room option passes the same room name (`rn`) as the old site. The hosted checkout still requires confirmation by HotelKey and the hotel.
+- Exterior, pool, and room photos are copied from the current public hotel site for this concept. Owner approval and current-property verification are needed before official use.
 - Illustrated area guide with links to live maps and directions.
 - Email signup design preview. The form stores and sends no data.
 
 ## Before hotel launch
 
-- Obtain permission to use the property name, approve all copy, and replace illustrative images with approved real photos.
+- Obtain permission to use the property name and photos, approve all copy, and confirm the photos still represent the property.
 - Confirm room inventory, amenities, policies, accessibility features, rates, and contact information with hotel management.
 - Test the HotelKey booking handoff with the hotel and confirm who owns the integration.
 - Connect the signup UI to an approved CRM and publish the hotel's privacy notice before collecting information.

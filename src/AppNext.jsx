@@ -12,44 +12,29 @@ import {
   Wifi,
   X,
 } from "lucide-react";
+import { bookingUrl } from "./booking";
 
 const address = "5241 Olive Tree Ct, Bakersfield, CA 93308";
 const phone = "(661) 392-9700";
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-const propertyId = "91091b5b-df60-447b-b2c7-b77120e1d875";
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 const tomorrow = new Date(today);
 tomorrow.setDate(tomorrow.getDate() + 1);
 const dateValue = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const bookingUrl = (from, to, guests) => {
-  const params = new URLSearchParams({
-    pc: "1273",
-    property_id: propertyId,
-    url: "https://bakersfieldinn.com/#/",
-  });
-  if (from && to) {
-    params.set("from", from);
-    params.set("to", to);
-    params.set("guests", String(guests));
-    params.set("skip_search", "true");
-  }
-  return `https://booking.hotelkeyapp.com/index.html#/search-reservation?${params}`;
-};
-
 const rooms = [
   {
     name: "Standard Queen",
-    option: "Smoking & non-smoking",
     beds: "One queen bed",
-    image: "/images/room-queen.jpg",
+    image: "/images/property-queen.png",
+    options: ["Non-Smoking", "Smoking"],
   },
   {
     name: "Standard Two Full",
-    option: "Smoking & non-smoking",
     beds: "Two full beds",
-    image: "/images/room-double.jpg",
+    image: "/images/property-two-full.png",
+    options: ["Non-Smoking", "Smoking"],
   },
 ];
 const places = [
@@ -158,8 +143,8 @@ function BookingBar() {
         </p>
       )}
       <p className="booking-note">
-        Opens the hotel’s current booking service. Rates and availability are
-        confirmed there.
+        Opens the hotel’s current booking service. Rates and reservations are
+        confirmed there. <a href="tel:+16613929700">Or call {phone}.</a>
       </p>
     </form>
   );
@@ -172,7 +157,7 @@ export default function AppNext() {
   return (
     <>
       <div className="concept-strip">
-        Website design concept · Photos are illustrative, pending hotel approval
+        Website design concept · Photos from the hotel's current public site
       </div>
       <header className="site-header">
         <a className="brand" href="#top" onClick={() => setMenuOpen(false)}>
@@ -242,7 +227,7 @@ export default function AppNext() {
           </div>
           <div className="wrap hero-foot">
             <span>35° N / 119° W</span>
-            <span>Photography: design concept</span>
+            <span>Image: current hotel website</span>
             <span>Scroll to explore ↓</span>
           </div>
         </section>
@@ -278,12 +263,12 @@ export default function AppNext() {
             </div>
             <figure className="story-image">
               <img
-                src="/images/pool-courtyard.jpg"
-                alt="Illustrative hotel courtyard and outdoor pool concept"
+                src="/images/property-02.png"
+                alt="Pool and courtyard image shown on the current Bakersfield Inn website"
                 loading="lazy"
               />
               <figcaption>
-                01 / A feeling of arrival <span>Concept imagery</span>
+                01 / A feeling of arrival <span>Current hotel website</span>
               </figcaption>
               <div className="story-seal">
                 A place
@@ -311,37 +296,42 @@ export default function AppNext() {
               {rooms.map((room, i) => (
                 <article
                   className="room-card"
-                  key={`${room.name}-${room.option}`}
+                  key={room.name}
                 >
                   <div className="room-photo">
                     <img
                       src={room.image}
-                      alt={`Illustrative ${room.name.toLowerCase()} room concept`}
+                      alt={`${room.name} room image shown on the current hotel website`}
                       loading="lazy"
                     />
                     <span>0{i + 1} / 02</span>
                   </div>
                   <div className="room-info">
                     <div>
-                      <small>{room.option}</small>
+                      <small>{room.beds}</small>
                       <h3>{room.name}</h3>
-                      <p>{room.beds}</p>
+                      <p>Choose your room option:</p>
                     </div>
-                    <a
-                      href={bookingUrl()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Check ${room.name}, ${room.option} availability on HotelKey`}
-                    >
-                      <ArrowUpRight size={21} />
-                    </a>
+                  </div>
+                  <div className="room-options">
+                    {room.options.map((option) => (
+                      <a
+                        key={option}
+                        href={bookingUrl(undefined, undefined, undefined, `${room.name} ${option}`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Check ${room.name} ${option} availability on HotelKey`}
+                      >
+                        {option} <ArrowUpRight size={16} />
+                      </a>
+                    ))}
                   </div>
                 </article>
               ))}
             </div>
             <p className="room-disclaimer">
-              Images show the proposed visual direction. Actual room photos,
-              features, and policies require hotel approval.
+              Photos are sourced from the hotel's current public website. Room
+              appearance, features, and policies should be confirmed with the hotel.
             </p>
           </div>
         </section>
@@ -654,8 +644,7 @@ export default function AppNext() {
             © {new Date().getFullYear()} Bakersfield Inn website concept
           </span>
           <span>
-            Illustrative imagery and design proposal. Hotel details require
-            owner confirmation.
+            Photos from the current hotel website. Details require hotel confirmation.
           </span>
           <a href="#top">Back to top ↑</a>
         </div>
