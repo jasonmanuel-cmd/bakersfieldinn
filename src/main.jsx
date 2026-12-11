@@ -1,17 +1,11 @@
-import React from 'react'
-import { createRoot, hydrateRoot } from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./AppNext.jsx";
+import "./index.css";
+import "./next.css";
 
-const app = (
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
-  </React.StrictMode>
-)
-
-const root = document.getElementById('root')
-if (root.hasChildNodes()) {
-  hydrateRoot(root, app)
-} else {
-  createRoot(root).render(app)
-}
+  </React.StrictMode>,
+);
